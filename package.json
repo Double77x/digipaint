@@ -1,6 +1,6 @@
 {
   "name": "digipaint",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Unblocks Imgur images and revives dead images on any page using the Wayback Machine.",
   "license": "GPL-3.0-only",
