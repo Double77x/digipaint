@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "https://external-content.duckduckgo.com/iu/?u=\\0"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(i\\.)?imgur\\.com/[A-Za-z0-9]+(\\.(jpg|jpeg|png|gif|gifv|mp4|webp))?(\\?.*)?$",
+      "resourceTypes": ["image", "media", "xmlhttprequest", "main_frame", "sub_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "\\0~original"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://[a-z0-9]+\\.photobucket\\.com/.*\\.(jpg|jpeg|png|gif|webp)(\\?.*)?$",
+      "resourceTypes": ["image", "media", "xmlhttprequest", "main_frame", "sub_frame"]
+    }
+  }
+]

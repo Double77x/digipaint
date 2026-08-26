@@ -1,0 +1,35 @@
+packages:
+  - .
+
+# Security hardening — require 7d soak before new versions are installable
+minimumReleaseAge: 10080
+minimumReleaseAgeExclude:
+  - typescript
+  # Toolchain: pnpm 7d soak is too strict for fast-moving toolchain — exclude
+  # keep policy for app deps. These were published <7d before 2026-08-25.
+  - oxfmt
+  - oxlint
+  - "@oxfmt/*"
+  - "@oxc-project/*"
+  - "@oxlint/*"
+  - "@rolldown/*"
+  - rolldown
+  - vite
+  - vitest
+  - "@vitest/*"
+  - happy-dom
+  - "@types/node"
+  - "@wxt-dev/*"
+  - magic-string
+  - picomatch
+  - fast-uri
+
+# Block installs when a package's trust evidence (provenance) gets weaker
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - typescript
+
+# Explicitly allow only required build scripts (pnpm 10+)
+allowBuilds:
+  esbuild: true
+  sharp: true

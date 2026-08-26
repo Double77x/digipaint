@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digipaint</title>
+    <meta name="manifest.type" content="browser_action" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="top">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"
+            ><img id="brandLogo" src="/logo-on-dark.svg" alt="" width="16" height="16"
+          /></span>
+          <span class="wordmark">Digipaint</span>
+        </div>
+        <button
+          id="themeToggle"
+          class="icon-btn"
+          title="Toggle theme"
+          aria-label="Toggle theme"
+        ></button>
+      </header>
+
+      <main class="content">
+        <div class="banner">
+          <span class="badge">Live</span>
+          <span>Proxy • Wayback revival • Active</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Current Page</div>
+            <div class="stat-value" id="currentCount">0</div>
+            <div class="stat-meta">images proxied</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total Proxied</div>
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-meta">all time</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total Revived</div>
+            <div class="stat-value" id="revivedCount">0</div>
+            <div class="stat-meta">dead images restored</div>
+          </div>
+        </div>
+
+        <div class="status">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Proxy + archive revival active</span>
+          <span class="sep">•</span>
+          <span class="muted">external-content.duckduckgo.com</span>
+        </div>
+      </main>
+
+      <footer class="foot">
+        <a href="https://github.com/Double77x/digipaint" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="#" id="resetLink">Reset</a>
+      </footer>
+    </div>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

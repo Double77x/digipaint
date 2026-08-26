@@ -1,0 +1,311 @@
+/* opencode.ai — brutalist mono, light-first */
+:root {
+  --color-bg: #ffffff;
+  --color-bg-surface: #f5f5f7;
+  --color-surface: #f5f5f7;
+  --color-surface-hover: #ffffff;
+  --color-surface-border: #d2d2d7;
+  --color-border: #d2d2d7;
+  --color-border-muted: #e5e5ea;
+  --color-text: #1d1d1f;
+  --color-text-secondary: #424245;
+  --color-text-muted: #6e6e73;
+  --color-text-disabled: #86868b;
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-primary: #007aff;
+  --color-success: #30d158;
+  --font-mono:
+    "Berkeley Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  width: 360px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  border: 1px solid var(--color-border);
+}
+
+/* layout shell like opencode.ai container */
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* top bar — mirrors opencode.ai [data-component="top"] */
+.top {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--color-border-muted);
+  background: var(--color-bg);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  background: #000;
+  border: 1px solid #000;
+  padding: 2px;
+}
+
+.mark img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  display: block;
+}
+
+.wordmark {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.icon-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 0;
+  transition:
+    border-color 120ms,
+    background 120ms,
+    color 120ms;
+}
+
+.icon-btn:hover {
+  background: var(--color-bg-surface);
+  border-color: var(--color-surface-border);
+  color: var(--color-text);
+}
+
+.icon-btn:active {
+  background: var(--color-surface);
+}
+
+.icon-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+/* content — like opencode's grid sections */
+.content {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius-sm);
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* stats grid — brutalist cards, no shadows */
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stat-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  line-height: 1;
+}
+
+.stat-value {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stat-meta {
+  font-size: 10.5px;
+  color: var(--color-text-muted);
+  line-height: 1;
+}
+
+/* status line — tiny mono like Fig 1. captions */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border: 1px dashed var(--color-border-muted);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  font-size: 10.5px;
+  color: var(--color-text-secondary);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success);
+  box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.14);
+  flex-shrink: 0;
+}
+
+.status .sep {
+  color: var(--color-border);
+}
+.status .muted {
+  color: var(--color-text-muted);
+}
+
+/* footer — like opencode's table footer grid */
+.foot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--color-border-muted);
+  background: var(--color-bg-surface);
+}
+
+.foot a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  border-right: 1px solid var(--color-border-muted);
+  transition:
+    background 120ms,
+    color 120ms;
+}
+
+.foot a:last-child {
+  border-right: none;
+}
+
+.foot a:hover {
+  background: var(--color-white);
+  color: var(--color-text);
+}
+
+/* dark variant — keeps opencode palette but inverted for toggle */
+body.dark {
+  --color-bg: #0a0a0b;
+  --color-bg-surface: #141416;
+  --color-surface: #141416;
+  --color-surface-hover: #1c1c1f;
+  --color-surface-border: #2a2a2e;
+  --color-border: #2a2a2e;
+  --color-border-muted: #232326;
+  --color-text: #f5f5f7;
+  --color-text-secondary: #a1a1a6;
+  --color-text-muted: #86868b;
+  --color-black: #ffffff;
+  --color-white: #0a0a0b;
+}
+
+body.dark .mark {
+  background: #fff;
+  border-color: #fff;
+}
+
+body.dark .stat {
+  background: #0a0a0b;
+}
+body.dark .banner {
+  background: #141416;
+}
+body.dark .status {
+  background: #0a0a0b;
+}
