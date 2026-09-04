@@ -74,8 +74,9 @@ describe("normalizeSnapshotUrl", () => {
 
 describe("toRawSnapshotUrl", () => {
   it("inserts the id_ modifier for pristine bytes", () => {
-    expect(toRawSnapshotUrl("https://web.archive.org/web/20190628184705/https://i.imgur.com/a.jpg"))
-      .toBe("https://web.archive.org/web/20190628184705id_/https://i.imgur.com/a.jpg");
+    expect(
+      toRawSnapshotUrl("https://web.archive.org/web/20190628184705/https://i.imgur.com/a.jpg"),
+    ).toBe("https://web.archive.org/web/20190628184705id_/https://i.imgur.com/a.jpg");
   });
 
   it("is idempotent when id_ already present", () => {

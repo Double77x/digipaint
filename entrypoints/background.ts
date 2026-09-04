@@ -52,52 +52,54 @@ export default defineBackground(() => {
     }
   }
 
-  api.runtime.onMessage.addListener((message: unknown, sender: any, sendResponse: (r: unknown) => void) => {
-    if (!isExtensionMessage(message)) {
-      // Leave non-extension messages untouched so response channels of other
-      // listeners keep working; only claim messages we handle below.
-      if (
-        typeof message === "object" &&
-        message !== null &&
-        (message as Record<string, unknown>).type === "resolveArchive"
-      ) {
-        sendResponse(null);
-      }
-      return;
-    }
-
-    if (message.type === "updateBadge") {
-      if (sender?.tab?.id != null) {
-        api.action.setBadgeText({
-          text: message.count.toString(),
-          tabId: sender.tab.id,
-        });
-        api.action.setBadgeBackgroundColor({
-          color: "#4CAF50",
-          tabId: sender.tab.id,
-        });
-      }
-    } else if (message.type === "incrementTotal") {
-      // Use storage api — WXT's storage is nicer but keep parity with original.
-      api.storage.local.get(["totalProxied"], (result: Record<string, number>) => {
-        const current = result.totalProxied ?? 0;
-        api.storage.local.set({ totalProxied: current + message.amount });
-      });
-    } else if (message.type === "incrementRevived") {
-      api.storage.local.get(["revivedTotal"], (result: Record<string, number>) => {
-        const current = result.revivedTotal ?? 0;
-        api.storage.local.set({ revivedTotal: current + message.amount });
-      });
-    } else if (message.type === "resolveArchive") {
-      const respond = (snapshotUrl: string | null) => {
-        try {
-          sendResponse({ type: "archiveResult", url: message.url, snapshotUrl });
-        } catch {
-          // Tab closed before the response was delivered — nothing to do.
+  api.runtime.onMessage.addListener(
+    (message: unknown, sender: any, sendResponse: (r: unknown) => void) => {
+      if (!isExtensionMessage(message)) {
+        // Leave non-extension messages untouched so response channels of other
+        // listeners keep working; only claim messages we handle below.
+        if (
+          typeof message === "object" &&
+          message !== null &&
+          (message as Record<string, unknown>).type === "resolveArchive"
+        ) {
+          sendResponse(null);
         }
-      };
-      resolveSnapshot(message.url).then(respond, () => respond(null));
-      return true; // keep the message channel open for the async response
-    }
-  });
+        return;
+      }
+
+      if (message.type === "updateBadge") {
+        if (sender?.tab?.id != null) {
+          api.action.setBadgeText({
+            text: message.count.toString(),
+            tabId: sender.tab.id,
+          });
+          api.action.setBadgeBackgroundColor({
+            color: "#4CAF50",
+            tabId: sender.tab.id,
+          });
+        }
+      } else if (message.type === "incrementTotal") {
+        // Use storage api — WXT's storage is nicer but keep parity with original.
+        api.storage.local.get(["totalProxied"], (result: Record<string, number>) => {
+          const current = result.totalProxied ?? 0;
+          api.storage.local.set({ totalProxied: current + message.amount });
+        });
+      } else if (message.type === "incrementRevived") {
+        api.storage.local.get(["revivedTotal"], (result: Record<string, number>) => {
+          const current = result.revivedTotal ?? 0;
+          api.storage.local.set({ revivedTotal: current + message.amount });
+        });
+      } else if (message.type === "resolveArchive") {
+        const respond = (snapshotUrl: string | null) => {
+          try {
+            sendResponse({ type: "archiveResult", url: message.url, snapshotUrl });
+          } catch {
+            // Tab closed before the response was delivered — nothing to do.
+          }
+        };
+        resolveSnapshot(message.url).then(respond, () => respond(null));
+        return true; // keep the message channel open for the async response
+      }
+    },
+  );
 });

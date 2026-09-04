@@ -1,8 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  isExtensionMessage,
-  isArchiveResultMessage,
-} from "../utils/messaging";
+import { isExtensionMessage, isArchiveResultMessage } from "../utils/messaging";
 
 describe("isExtensionMessage", () => {
   it("accepts legacy badge + total messages", () => {
@@ -26,8 +23,12 @@ describe("isExtensionMessage", () => {
 
 describe("isArchiveResultMessage", () => {
   it("accepts hit and miss results", () => {
-    expect(isArchiveResultMessage({ type: "archiveResult", url: "u", snapshotUrl: "s" })).toBe(true);
-    expect(isArchiveResultMessage({ type: "archiveResult", url: "u", snapshotUrl: null })).toBe(true);
+    expect(isArchiveResultMessage({ type: "archiveResult", url: "u", snapshotUrl: "s" })).toBe(
+      true,
+    );
+    expect(isArchiveResultMessage({ type: "archiveResult", url: "u", snapshotUrl: null })).toBe(
+      true,
+    );
   });
 
   it("rejects malformed results", () => {

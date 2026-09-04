@@ -12,16 +12,16 @@ Guidance for humans and AI agents working on this repository.
 
 ## Commands
 
-| Task | Command |
-| --- | --- |
-| Install deps | `pnpm install` (runs `wxt prepare`) |
-| Dev (Brave, see `wxt.config.ts` `webExt.binaries`) | `pnpm dev` |
-| Unit tests | `pnpm test` (vitest, happy-dom) |
-| Typecheck | `pnpm compile` |
-| Lint / format | `pnpm lint` / `pnpm fmt` (oxlint / oxfmt) |
-| Production build | `pnpm build` (chrome-mv3), `pnpm build:firefox` (firefox-mv2) |
-| Store zip | `pnpm zip`, `pnpm zip:firefox` |
-| Regenerate icons | `node scripts/generate-icons.mjs` |
+| Task                                               | Command                                                       |
+| -------------------------------------------------- | ------------------------------------------------------------- |
+| Install deps                                       | `pnpm install` (runs `wxt prepare`)                           |
+| Dev (Brave, see `wxt.config.ts` `webExt.binaries`) | `pnpm dev`                                                    |
+| Unit tests                                         | `pnpm test` (vitest, happy-dom)                               |
+| Typecheck                                          | `pnpm compile`                                                |
+| Lint / format                                      | `pnpm lint` / `pnpm fmt` (oxlint / oxfmt)                     |
+| Production build                                   | `pnpm build` (chrome-mv3), `pnpm build:firefox` (firefox-mv2) |
+| Store zip                                          | `pnpm zip`, `pnpm zip:firefox`                                |
+| Regenerate icons                                   | `node scripts/generate-icons.mjs`                             |
 
 **Before finishing any change, run all of:** `pnpm compile && pnpm lint && pnpm test && pnpm build`.
 
@@ -65,7 +65,7 @@ tests/               Vitest unit tests for utils/.
 - **Messaging is typed** — add new message types to `utils/messaging.ts` (type + guard) rather than sending ad-hoc objects. Background handlers must narrow with the guards.
 - **Browser API access** goes through the `getApi()` pattern (`browser` if present, else `chrome`) and must tolerate both callback- and promise-style APIs (see `requestSnapshot` in `content.ts`).
 - **No new permissions** without strong justification — `<all_urls>` host permission is already granted; use it from the background worker rather than adding anything.
-- Comments: match the existing style — explain *why* (constraints, gotchas), not what.
+- Comments: match the existing style — explain _why_ (constraints, gotchas), not what.
 
 ## Gotchas
 

@@ -17,6 +17,7 @@ minimumReleaseAgeExclude:
   - vite
   - vitest
   - "@vitest/*"
+  - tinybench
   - happy-dom
   - "@types/node"
   - "@wxt-dev/*"
